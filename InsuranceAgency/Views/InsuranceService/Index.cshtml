@@ -1,0 +1,27 @@
+﻿@model IEnumerable<InsuranceAgency.Models.InsuranceService>
+@{
+    ViewData["Title"] = "Услуги страхования";
+}
+
+<h2>Страховые услуги</h2>
+<p><a asp-action="Create" class="btn btn-primary">+ Добавить услугу</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Название</th><th>Базовая ставка (%)</th><th>Активна</th><th>Действия</th</tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.BaseRate%</td>
+                <td>@(item.IsActive ? "Да" : "Нет")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">✏️</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">🗑️</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

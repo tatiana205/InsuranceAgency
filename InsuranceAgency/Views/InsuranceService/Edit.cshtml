@@ -1,0 +1,34 @@
+﻿@model InsuranceAgency.Models.InsuranceService
+
+@{
+    ViewData["Title"] = "Редактирование услуги";
+}
+
+<h2>Редактирование услуги страхования</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label>Название услуги</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Базовая ставка (%)</label>
+        <input asp-for="BaseRate" class="form-control" type="number" step="0.01" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Описание</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="form-group mb-3 form-check">
+        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+        <label class="form-check-label">Услуга активна</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

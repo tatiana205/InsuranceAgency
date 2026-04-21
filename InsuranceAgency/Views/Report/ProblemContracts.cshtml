@@ -1,0 +1,28 @@
+﻿@model IEnumerable<InsuranceAgency.Models.InsuranceContract>
+@{
+    ViewData["Title"] = "Проблемные договоры";
+}
+
+<h2>⚠️ @ViewBag.Message</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-success">Проблемных договоров не найдено</div>
+}
+else
+{
+    <table class="table table-danger">
+        <thead><tr><th>№ договора</th><th>Клиент</th><th>Дата окончания</th><th>Статус</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ContractNumber</td>
+                    <td>@item.Client?.NameOrFullName</td>
+                    <td>@item.EndDate.ToShortDateString()</td>
+                    <td>@item.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

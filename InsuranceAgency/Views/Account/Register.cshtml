@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<h2>Регистрация</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post">
+    <div class="form-group mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required />
+    </div>
+    <div class="form-group mb-3">
+        <label>ФИО</label>
+        <input type="text" name="fullName" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <label>Пароль</label>
+        <input type="password" name="password" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+    <a href="/Account/Login" class="btn btn-link">Уже есть аккаунт? Войти</a>
+</form>

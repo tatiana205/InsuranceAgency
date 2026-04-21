@@ -1,0 +1,28 @@
+﻿@model IEnumerable<InsuranceAgency.Models.InsuranceContract>
+@{
+    ViewData["Title"] = "Результат отчёта";
+}
+
+<h2>Отчёт за период @ViewBag.StartDate.ToShortDateString() - @ViewBag.EndDate.ToShortDateString()</h2>
+
+<div class="alert alert-info">
+    <strong>Итого:</strong> @ViewBag.Count договоров | 
+    Общая страховая сумма: @ViewBag.TotalSum.ToString("N2") ₽ |
+    Общая премия: @ViewBag.TotalPremium.ToString("N2") ₽
+</div>
+
+<table class="table">
+    <thead><tr><th>№ договора</th><th>Клиент</th><th>Сумма</th><th>Премия</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ContractNumber</td>
+                <td>@item.Client?.NameOrFullName</td>
+                <td>@item.InsuranceSum.ToString("N2") ₽</td>
+                <td>@item.Premium.ToString("N2") ₽</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="PeriodReport" class="btn btn-secondary">Новый отчёт</a>

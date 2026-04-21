@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🏢 Страховое агентство</h1>
+    <p>Система учёта страховой деятельности</p>
+    
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="alert alert-success">
+            Добро пожаловать, @User.Identity.Name!
+            <br />
+            Ваша роль: @User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value
+        </div>
+        
+        @if (User.IsInRole("Admin"))
+        {
+            <a href="/InsuranceService" class="btn btn-primary">📋 Управление услугами</a>
+        }
+        
+        @if (User.IsInRole("Agent"))
+        {
+            <a href="/Contract" class="btn btn-success">📄 Договоры</a>
+            <a href="/Client" class="btn btn-info">👥 Клиенты</a>
+            <a href="/Report/PeriodReport" class="btn btn-warning">📊 Отчёты</a>
+            <a href="/Report/ProblemContracts" class="btn btn-danger">⚠️ Проблемные договоры</a>
+        }
+        
+        @if (User.IsInRole("Client"))
+        {
+            <p>Вы можете просматривать только свои договоры</p>
+        }
+        
+        <a href="/Account/Logout" class="btn btn-secondary">🚪 Выйти</a>
+    }
+    else
+    {
+        <a href="/Account/Login" class="btn btn-primary">🔑 Войти</a>
+        <a href="/Account/Register" class="btn btn-success">📝 Зарегистрироваться</a>
+    }
+</div>

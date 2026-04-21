@@ -1,0 +1,21 @@
+﻿@model InsuranceAgency.Models.InsuranceService
+
+@{
+    ViewData["Title"] = "Удаление услуги";
+}
+
+<h2>Удалить услугу страхования?</h2>
+
+<div class="alert alert-danger">
+    <p>Вы уверены, что хотите удалить услугу <strong>@Model.Name</strong>?</p>
+    @if (Model.Contracts != null && Model.Contracts.Any())
+    {
+        <p class="text-warning">⚠️ Внимание! К этой услуге привязаны договоры. Удаление может быть ограничено.</p>
+    }
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

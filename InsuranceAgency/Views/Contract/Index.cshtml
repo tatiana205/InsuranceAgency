@@ -1,0 +1,31 @@
+﻿@model IEnumerable<InsuranceAgency.Models.InsuranceContract>
+@{
+    ViewData["Title"] = "Договоры страхования";
+}
+
+<h2>Договоры страхования</h2>
+<p><a asp-action="Create" class="btn btn-success">+ Новый договор</a></p>
+
+<form method="get" asp-action="Search" class="form-inline mb-3">
+    <input type="text" name="searchTerm" class="form-control" placeholder="Поиск по номеру или клиенту" />
+    <button type="submit" class="btn btn-info">🔍 Найти</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>№ договора</th><th>Клиент</th><th>Услуга</th><th>Страховая сумма</th><th>Премия</th><th>Статус</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ContractNumber</td>
+                <td>@item.Client?.NameOrFullName</td>
+                <td>@item.Service?.Name</td>
+                <td>@item.InsuranceSum.ToString("N2") ₽</td>
+                <td>@item.Premium.ToString("N2") ₽</td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

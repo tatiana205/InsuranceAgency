@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Отчёт за период";
+}
+
+<h2>Отчёт по договорам за период</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Дата начала</label>
+        <input type="date" name="startDate" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label>Дата окончания</label>
+        <input type="date" name="endDate" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Сформировать отчёт</button>
+</form>

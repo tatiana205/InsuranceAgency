@@ -1,0 +1,8 @@
+﻿USE InsuranceAgencyDB;
+GO
+
+DROP TABLE IF EXISTS _EFMigrationsHistory;
+DROP TABLE IF EXISTS AspNetUserRoles;
+DROP TABLE IF EXISTS AspNetRoles;
+DROP TABLE IF EXISTS AspNetUsers;
+GO
